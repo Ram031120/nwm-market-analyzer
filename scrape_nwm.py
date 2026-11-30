@@ -306,8 +306,18 @@ def normalize_item_name(raw: str | None) -> str | None:
     ):
         return None
 
-    # Permanently exclude unsplit legacy "Pomme d'Amour", "Cherry", and "Avocat"
-    if s in {"Pomme d'Amour", "Cherry", "Avocat"}:
+    # Permanently exclude legacy/duplicate items
+    if s in {
+        "Pomme d'Amour",
+        "Cherry",
+        "Avocat",
+        "Piment (Cabri)",
+        "Piment (Gros)",
+        "Piment (Petit)",
+        "Haricot Pale",
+        "Haricot-Sans Fils",
+        "Pomme de Terre",
+    }:
         return None
 
     return s
@@ -651,7 +661,20 @@ def export_json_and_csv(conn: sqlite3.Connection) -> dict[str, Any]:
     """
     cur = conn.cursor()
     cur.execute(
-        "DELETE FROM nwm_records WHERE item IN ('Pomme d''Amour', 'Cherry', 'Avocat')"
+        """
+        DELETE FROM nwm_records
+        WHERE item IN (
+            'Pomme d''Amour',
+            'Cherry',
+            'Avocat',
+            'Piment (Cabri)',
+            'Piment (Gros)',
+            'Piment (Petit)',
+            'Haricot Pale',
+            'Haricot-Sans Fils',
+            'Pomme de Terre'
+        )
+        """
     )
     conn.commit()
     rows = cur.execute(
