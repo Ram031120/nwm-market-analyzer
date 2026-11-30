@@ -3677,60 +3677,6 @@ function renderMarketMovers() {
   document.getElementById("movers-filter-losers").textContent = `Losers ▼ (${losers.length})`;
   document.getElementById("movers-filter-unchanged").textContent = `Unchanged (${unchanged.length})`;
 
-  // Render Top 3 Gainers & Top 3 Losers Strip
-  const topStrip = document.getElementById("top-movers-strip");
-  const top3Up = gainers.slice(0, 3);
-  const top3Down = losers.slice(0, 3);
-  const catScopeTitle =
-    state.moversCategory === "vegetable"
-      ? "Vegetables · "
-      : state.moversCategory === "fruit"
-        ? "Fruits · "
-        : "";
-
-  const renderTopMiniCard = (m, idx) => `
-    <button type="button" class="top-mover-mini" data-mover-item="${escapeHtml(m.item)}" title="Inspect ${escapeHtml(m.item)} in Dashboard">
-      <div class="top-mover-mini-name">${escapeHtml(m.item)}</div>
-      <div class="top-mover-mini-price">Rs ${formatPrice(m.latestPrice)} <span class="mover-price-unit">${escapeHtml(m.pLabel)}</span></div>
-      <div class="top-mover-mini-sub">${escapeHtml(m.baselineLabel)}</div>
-      <div class="top-mover-mini-foot">
-        <span class="mover-pill mover-pill--${m.direction}">${escapeHtml(formatMoverBadgeText(m))}</span>
-        <span class="top-mover-mini-spark">${buildSparklineSvg(m.sparkPoints, m.direction, `top-${m.direction}-${idx}`)}</span>
-      </div>
-    </button>`;
-
-  const tfDisplay = state.moversTimeframe === "ALL" ? "All Data" : state.moversTimeframe;
-  topStrip.innerHTML = `
-    <div class="top-movers-group top-movers-group--gainers">
-      <div class="top-movers-group-title">
-        <span>${catScopeTitle}Top 3 Gainers (▲ ${tfDisplay})</span>
-        <span>${gainers.length} up</span>
-      </div>
-      <div class="top-movers-cards">
-        ${top3Up.length ? top3Up.map(renderTopMiniCard).join("") : '<div class="mover-meta">No gainers in this timeframe.</div>'}
-      </div>
-    </div>
-    <div class="top-movers-group top-movers-group--losers">
-      <div class="top-movers-group-title">
-        <span>${catScopeTitle}Top 3 Losers (▼ ${tfDisplay})</span>
-        <span>${losers.length} down</span>
-      </div>
-      <div class="top-movers-cards">
-        ${top3Down.length ? top3Down.map(renderTopMiniCard).join("") : '<div class="mover-meta">No losers in this timeframe.</div>'}
-      </div>
-    </div>`;
-
-  topStrip.querySelectorAll(".top-mover-mini").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = btn.dataset.moverItem;
-      if (item) {
-        selectPrimaryItem(item);
-        switchAppTab("dashboard");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-  });
-
   // Filter & sort watchlist
   const q = normalizeSearchKey(state.moversSearch);
   let filtered = categoryScoped.filter((m) => {
