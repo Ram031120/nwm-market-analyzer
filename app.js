@@ -323,7 +323,7 @@ function formatSignedPct(pct) {
 // Data Indexing & Supply Drop Analytics
 // ---------------------------------------------------------------------------
 
-const EXCLUDED_ITEMS = new Set(["pomme d'amour"]);
+const EXCLUDED_ITEMS = new Set(["pomme d'amour", "cherry", "avocat"]);
 
 function isExcludedItem(itemName) {
   return EXCLUDED_ITEMS.has(normalizeSearchKey(itemName));
