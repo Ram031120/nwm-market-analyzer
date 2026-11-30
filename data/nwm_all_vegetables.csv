@@ -16,7 +16,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-01-20,20/01/24,Giraumon,Unit/1/2Kg,,35,35,35
 2024-01-20,20/01/24,Gros Piment,Unit/1/2Kg,,75,90,75
 2024-01-20,20/01/24,Lalo,Unit/1/2Kg,,20,80,70
-2024-01-20,20/01/24,Laque Onion (Echalotte),Unit/1/2Kg,,150,200,200
 2024-01-20,20/01/24,Limon,Unit/1/2Kg,,3,3,3
 2024-01-20,20/01/24,Mais,Unit/1/2Kg,,15,15,15
 2024-01-20,20/01/24,Manioc,Unit/1/2Kg,,10,12,10
@@ -46,7 +45,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-01-22,22/01/24,Gros Piment,Unit/1/2Kg,,75,100,80
 2024-01-22,22/01/24,Laitue,Unit/1/2Kg,,50,60,60
 2024-01-22,22/01/24,Lalo,Unit/1/2Kg,,30,90,85
-2024-01-22,22/01/24,Laque Onion (Echalotte),Unit/1/2Kg,,150,300,250
 2024-01-22,22/01/24,Mais,Unit/1/2Kg,,15,15,15
 2024-01-22,22/01/24,Manioc,Unit/1/2Kg,,10,15,10
 2024-01-22,22/01/24,Margoze,Unit/1/2Kg,,30,75,60
@@ -74,7 +72,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-01-23,23/01/24,Gros Piment,Unit/1/2Kg,,100,100,100
 2024-01-23,23/01/24,Laitue,Unit/1/2Kg,,15,15,15
 2024-01-23,23/01/24,Lalo,Unit/1/2Kg,,20,75,60
-2024-01-23,23/01/24,Laque Onion (Echalotte),Unit/1/2Kg,,150,200,150
 2024-01-23,23/01/24,Limon,Unit/1/2Kg,,2,3,2
 2024-01-23,23/01/24,Margoze,Unit/1/2Kg,,15,75,50
 2024-01-23,23/01/24,Papaye,Unit/1/2Kg,,10,13,10
@@ -133,7 +130,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-01-26,26/01/24,Laitue,Unit/1/2Kg,,40,40,40
 2024-01-26,26/01/24,Lalo,Unit/1/2Kg,,20,75,60
 2024-01-26,26/01/24,Laque Onion,Unit/1/2Kg,,100,800,500
-2024-01-26,26/01/24,Laque Onion (Echalotte),Unit/1/2Kg,,150,200,150
 2024-01-26,26/01/24,Limon,Unit/1/2Kg,,2,2,2
 2024-01-26,26/01/24,Manioc,Unit/1/2Kg,,15,65,50
 2024-01-26,26/01/24,Margoze,Unit/1/2Kg,,15,50,50
@@ -8201,7 +8197,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-08-24,24/08/24,Cotomili,Kg,2650,50,100,60
 2024-08-24,24/08/24,Courgette,Units,2200,10,40,30
 2024-08-24,24/08/24,Cresson,Packet,1200,15,15,15
-2024-08-24,24/08/24,Garlic,Kg,600,160,160,160
 2024-08-24,24/08/24,Gingembre,Kg,1660,100,150,120
 2024-08-24,24/08/24,Giraumon,Kg,16600,30,50,40
 2024-08-24,24/08/24,Grenadinne,Kg,125,100,150,125
@@ -8258,7 +8253,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-08-26,26/08/24,Cotomili,Kg,928,50,100,70
 2024-08-26,26/08/24,Courgette,Units,1700,15,50,40
 2024-08-26,26/08/24,Cresson,Packet,500,15,15,15
-2024-08-26,26/08/24,Garlic,Kg,600,160,160,160
 2024-08-26,26/08/24,Gingembre,Kg,120,100,150,120
 2024-08-26,26/08/24,Giraumon,Kg,12950,30,50,40
 2024-08-26,26/08/24,Gros Piment,Kg,1425,80,100,90
@@ -8317,7 +8311,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-08-27,27/08/24,Courgette,Units,2780,15,50,40
 2024-08-27,27/08/24,Cresson,Packet,200,15,15,15
 2024-08-27,27/08/24,Frisiter,Units,4250,2,10,5
-2024-08-27,27/08/24,Garlic,Kg,500,160,160,160
 2024-08-27,27/08/24,Gingembre,Kg,735,100,150,120
 2024-08-27,27/08/24,Giraumon,Kg,7500,30,50,44
 2024-08-27,27/08/24,Grenadinne,Kg,20,100,120,100
@@ -8384,7 +8377,6 @@ date_iso,date,item,unit,qty_sold,low_price,high_price,norm_price
 2024-08-29,29/08/24,Cotomili,Kg,1343,50,100,60
 2024-08-29,29/08/24,Courgette,Units,1790,15,40,35
 2024-08-29,29/08/24,Cresson,Packet,350,15,15,15
-2024-08-29,29/08/24,Garlic,Kg,500,160,160,160
 2024-08-29,29/08/24,Gingembre,Kg,210,100,150,120
 2024-08-29,29/08/24,Giraumon,Kg,10375,20,50,40
 2024-08-29,29/08/24,Gros Piment,Kg,3200,70,100,80

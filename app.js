@@ -333,6 +333,8 @@ const EXCLUDED_ITEMS = new Set([
   "haricot pale",
   "haricot-sans fils",
   "pomme de terre",
+  "laque onion (echalotte)",
+  "garlic",
 ]);
 
 function isExcludedItem(itemName) {

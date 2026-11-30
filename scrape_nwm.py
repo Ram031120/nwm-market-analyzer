@@ -317,6 +317,8 @@ def normalize_item_name(raw: str | None) -> str | None:
         "Haricot Pale",
         "Haricot-Sans Fils",
         "Pomme de Terre",
+        "Laque Onion (Echalotte)",
+        "Garlic",
     }:
         return None
 
@@ -672,7 +674,9 @@ def export_json_and_csv(conn: sqlite3.Connection) -> dict[str, Any]:
             'Piment (Petit)',
             'Haricot Pale',
             'Haricot-Sans Fils',
-            'Pomme de Terre'
+            'Pomme de Terre',
+            'Laque Onion (Echalotte)',
+            'Garlic'
         )
         """
     )
