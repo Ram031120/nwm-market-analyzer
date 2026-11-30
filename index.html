@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=15">
+  <link rel="stylesheet" href="./styles.css?v=16">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script type="module" src="./app.js?v=15"></script>
+  <script type="module" src="./app.js?v=16"></script>
 </head>
 <body>
   <header class="site-header">
@@ -54,6 +54,13 @@
             <path d="M21 3v5h-5"/>
           </svg>
           <span id="btn-sync-label">Sync Latest NWM Data</span>
+        </button>
+
+        <button type="button" class="btn-sync-settings" id="btn-sync-settings" title="Configure Force Live Sync (GitHub Actions)" aria-label="Force Live Sync Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
         </button>
 
         <button type="button" class="btn-install" id="btn-install-app" hidden>
@@ -737,6 +744,25 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="sync-settings-dialog" class="sync-dialog" closedby="any" aria-labelledby="sync-dialog-title">
+    <form method="dialog" class="sync-dialog-form" id="sync-settings-form">
+      <div class="sync-dialog-header">
+        <h2 id="sync-dialog-title">Force Live AMB Sync</h2>
+        <button type="button" class="sync-dialog-close" id="btn-close-sync-dialog" aria-label="Close">&times;</button>
+      </div>
+      <p class="sync-dialog-desc">
+        Save a GitHub Fine-Grained Token (permission: <strong>Actions: Read and Write</strong> on <code>nwm-market-analyzer</code>) once on this device. When you tap <strong>Refresh NWM Data</strong>, the app will trigger GitHub Actions to scrape AMB immediately and auto-reload new prices.
+      </p>
+      <label class="sync-dialog-label" for="gh-token-input">GitHub Actions Token (stored only on this device)</label>
+      <input type="password" id="gh-token-input" class="sync-dialog-input" placeholder="github_pat_..." autocomplete="off">
+      <div class="sync-dialog-status" id="sync-dialog-status"></div>
+      <div class="sync-dialog-actions">
+        <button type="button" class="preset-btn" id="btn-clear-gh-token">Remove Token</button>
+        <button type="submit" class="btn-sync" id="btn-save-gh-token">Save &amp; Enable Force Sync</button>
+      </div>
+    </form>
+  </dialog>
 
   <script>
     if ("serviceWorker" in navigator) {

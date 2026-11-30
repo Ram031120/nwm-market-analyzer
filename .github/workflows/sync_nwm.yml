@@ -2,10 +2,10 @@ name: Daily NWM Data Sync
 
 on:
   schedule:
-    # Every 30 min from 12:00 PM to 8:30 PM MUT (08:00–16:30 UTC), Mon–Sat
-    - cron: "*/30 8-16 * * 1-6"
-    # 6:30 AM MUT (02:30 UTC) daily catch-up for late publications
-    - cron: "30 2 * * *"
+    # Off-peak minutes (:17 and :47) every 30 min from 12:17 PM to 8:47 PM MUT (08:17–16:47 UTC), Mon–Sat
+    - cron: "17,47 8-16 * * 1-6"
+    # 6:17 AM MUT (02:17 UTC) daily catch-up for late publications
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:

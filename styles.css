@@ -257,6 +257,123 @@ h3 {
   animation: spin 0.9s linear infinite;
 }
 
+.btn-sync-settings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sync-settings:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.btn-sync-settings.is-configured {
+  border-color: #6ee7b7;
+  color: #a7f3d0;
+}
+
+.sync-dialog {
+  max-width: 440px;
+  width: calc(100% - 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  box-shadow: var(--shadow-pop);
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.sync-dialog::backdrop {
+  background: rgba(11, 41, 31, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.sync-dialog-form {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sync-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sync-dialog-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sync-dialog-close {
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.sync-dialog-close:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+.sync-dialog-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.sync-dialog-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sync-dialog-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+}
+
+.sync-dialog-input:focus {
+  outline: none;
+  border-color: var(--emerald-600);
+  box-shadow: var(--focus-ring);
+}
+
+.sync-dialog-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--forest-800);
+}
+
+.sync-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 .btn-install {
   display: inline-flex;
   align-items: center;

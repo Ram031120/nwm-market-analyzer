@@ -4000,8 +4000,126 @@ function isLocalHostRuntime() {
   return host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host === "";
 }
 
+const GH_SYNC_TOKEN_KEY = "nwm_gh_actions_token";
+const GH_REPO_SLUG = "Ram031120/nwm-market-analyzer";
+const GH_WORKFLOW_FILE = "sync_nwm.yml";
+
+function getSavedGhToken() {
+  try {
+    return (localStorage.getItem(GH_SYNC_TOKEN_KEY) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+function updateSyncSettingsButtonUI() {
+  const settingsBtn = document.getElementById("btn-sync-settings");
+  const syncLabel = document.getElementById("btn-sync-label");
+  const hasToken = Boolean(getSavedGhToken());
+  if (settingsBtn) {
+    settingsBtn.classList.toggle("is-configured", hasToken);
+    settingsBtn.title = hasToken
+      ? "Force Live Sync enabled (click to update/remove GitHub token)"
+      : "Configure Force Live Sync (GitHub Actions)";
+  }
+  if (syncLabel && !document.getElementById("btn-sync")?.disabled) {
+    syncLabel.textContent = getDefaultSyncButtonLabel();
+  }
+}
+
 function getDefaultSyncButtonLabel() {
-  return isLocalHostRuntime() ? "Sync Latest NWM Data" : "Refresh NWM Data";
+  if (isLocalHostRuntime()) return "Sync Latest NWM Data";
+  return getSavedGhToken() ? "Force Sync AMB" : "Refresh NWM Data";
+}
+
+async function triggerGitHubWorkflowSync(token, prevMaxIso, labelEl) {
+  const dispatchResp = await fetch(
+    `https://api.github.com/repos/${GH_REPO_SLUG}/actions/workflows/${GH_WORKFLOW_FILE}/dispatches`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    }
+  );
+  if (dispatchResp.status === 401 || dispatchResp.status === 403) {
+    throw new Error("GitHub token rejected (needs Actions: Read & Write permission). Click the gear icon to update it.");
+  }
+  if (!dispatchResp.ok) {
+    throw new Error(`GitHub Actions dispatch failed (HTTP ${dispatchResp.status}).`);
+  }
+
+  labelEl.textContent = "Scraping AMB on GitHub...";
+  showToast("Triggered live AMB scrape on GitHub Actions — waiting for new data (~30–60s)...", false, 20000);
+
+  // Poll GitHub Actions run status, then wait for GitHub Pages to serve updated JSON
+  const startMs = Date.now();
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let runFinished = false;
+
+  for (let attempt = 0; attempt < 18; attempt++) {
+    await sleep(5000);
+    // Check if GitHub Pages already has newer data
+    try {
+      const checkResp = await fetch(`data/nwm_data.json?t=${Date.now()}`, { cache: "no-store" });
+      if (checkResp.ok) {
+        const fresh = await checkResp.json();
+        const freshMax = fresh?.date_range?.max_iso || "";
+        if (freshMax && prevMaxIso && freshMax > prevMaxIso) {
+          await loadDataset(true);
+          const disp = fresh.last_updated || formatIsoDDMMYY(freshMax);
+          showToast(`Live AMB sync complete! New bulletin loaded: ${disp}.`, false, 12000);
+          return;
+        }
+      }
+    } catch {
+      // Ignore transient network errors while polling
+    }
+
+    if (!runFinished) {
+      try {
+        const runsResp = await fetch(
+          `https://api.github.com/repos/${GH_REPO_SLUG}/actions/workflows/${GH_WORKFLOW_FILE}/runs?per_page=1`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+            },
+          }
+        );
+        if (runsResp.ok) {
+          const runsData = await runsResp.json();
+          const latestRun = runsData?.workflow_runs?.[0];
+          if (latestRun && new Date(latestRun.created_at).getTime() >= startMs - 15000) {
+            if (latestRun.status === "completed") {
+              runFinished = true;
+              if (latestRun.conclusion !== "success") {
+                throw new Error(`AMB scrape run finished with status: ${latestRun.conclusion}.`);
+              }
+              labelEl.textContent = "Deploying updated data...";
+            }
+          }
+        }
+      } catch (e) {
+        if (e.message.startsWith("AMB scrape run")) throw e;
+      }
+    } else if (attempt >= 10) {
+      // Scrape succeeded and no newer date appeared after ~25s extra wait
+      break;
+    }
+  }
+
+  await loadDataset(true);
+  const finalMax = state.rawData?.date_range?.max_iso || "";
+  const latest = state.rawData?.last_updated || formatIsoDDMMYY(finalMax);
+  if (finalMax && prevMaxIso && finalMax > prevMaxIso) {
+    showToast(`Live AMB sync complete! New bulletin loaded: ${latest}.`, false, 12000);
+  } else {
+    showToast(`Live AMB check complete · No newer bulletin on AMB yet (latest: ${latest}).`, true, 7000);
+  }
 }
 
 async function triggerIncrementalSync() {
@@ -4032,8 +4150,18 @@ async function triggerIncrementalSync() {
       const totalItems = state.rawData?.items?.length ?? 0;
       if (newMaxIso && prevMaxIso && newMaxIso > prevMaxIso) {
         showToast(`New NWM data available: ${latest} (${totalDays} trading days, ${totalItems} items).`, false, 10000);
+        return;
+      }
+
+      const ghToken = getSavedGhToken();
+      if (ghToken) {
+        await triggerGitHubWorkflowSync(ghToken, newMaxIso || prevMaxIso, label);
       } else {
-        showToast(`No new data available · Latest bulletin: ${latest}.`, true, 6000);
+        showToast(
+          `No new data available · Latest bulletin: ${latest}. (Tip: tap the ⚙ icon to enable Force Live AMB Sync.)`,
+          true,
+          7000
+        );
       }
       return;
     }
@@ -4451,10 +4579,55 @@ function bindControls() {
     renderMarketMovers();
   });
 
-  // Sync / Refresh button (hybrid local vs Netlify mode)
-  const syncLabel = document.getElementById("btn-sync-label");
-  if (syncLabel) syncLabel.textContent = getDefaultSyncButtonLabel();
+  // Sync / Refresh button (hybrid local vs GitHub Pages mode)
+  updateSyncSettingsButtonUI();
   document.getElementById("btn-sync").addEventListener("click", triggerIncrementalSync);
+
+  // Force Live Sync settings dialog
+  const syncDialog = document.getElementById("sync-settings-dialog");
+  const syncForm = document.getElementById("sync-settings-form");
+  const tokenInput = document.getElementById("gh-token-input");
+  const dialogStatus = document.getElementById("sync-dialog-status");
+  document.getElementById("btn-sync-settings")?.addEventListener("click", () => {
+    const existing = getSavedGhToken();
+    if (tokenInput) tokenInput.value = existing;
+    if (dialogStatus) {
+      dialogStatus.textContent = existing
+        ? "Force Live Sync is currently ENABLED on this device."
+        : "Not configured yet — paste your GitHub Fine-Grained Token below.";
+    }
+    syncDialog?.showModal();
+  });
+  document.getElementById("btn-close-sync-dialog")?.addEventListener("click", () => {
+    syncDialog?.close();
+  });
+  document.getElementById("btn-clear-gh-token")?.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(GH_SYNC_TOKEN_KEY);
+    } catch {
+      // Ignore
+    }
+    if (tokenInput) tokenInput.value = "";
+    updateSyncSettingsButtonUI();
+    syncDialog?.close();
+    showToast("Removed GitHub Force Sync token from this device.", false, 5000);
+  });
+  syncForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = (tokenInput?.value || "").trim();
+    if (!val) {
+      if (dialogStatus) dialogStatus.textContent = "Please paste a valid GitHub token first.";
+      return;
+    }
+    try {
+      localStorage.setItem(GH_SYNC_TOKEN_KEY, val);
+    } catch {
+      // Ignore
+    }
+    updateSyncSettingsButtonUI();
+    syncDialog?.close();
+    showToast("Force Live AMB Sync enabled! Tap 'Force Sync AMB' anytime to scrape AMB live.", false, 7000);
+  });
 
   // Auto-check for new NWM bulletins when returning to the app or every 10 minutes
   document.addEventListener("visibilitychange", () => {

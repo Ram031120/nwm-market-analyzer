@@ -1,12 +1,12 @@
 // Lightweight Service Worker for NWM Market Analyzer PWA (compatible with Netlify & GitHub Pages)
-const SHELL_CACHE = "nwm-shell-v15";
+const SHELL_CACHE = "nwm-shell-v16";
 const DATA_CACHE = "nwm-data-v1";
 
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=15",
-  "./app.js?v=15",
+  "./styles.css?v=16",
+  "./app.js?v=16",
   "./manifest.json",
   "./manifest.json?v=2",
   "./icons/icon.svg?v=2",
